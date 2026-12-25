@@ -42,7 +42,7 @@
             <article class="journal-entry">
               <h3 class="journal-entry__title">{{ 'sections.blog_posts.placeholder_title' | t }}</h3>
               <p class="journal-entry__excerpt">{{ 'sections.journal.placeholder_text' | t }}</p>
-              <p class="journal-entry__meta"><span>{{ shop.name | escape }}</span></p>
+              <p class="journal-entry__meta"><span>{{ settings.site_name | default: shop.name | escape }}</span></p>
             </article>
           </li>
         {%- endfor -%}

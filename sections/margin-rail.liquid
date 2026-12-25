@@ -34,7 +34,7 @@
         {% render 'icon', icon: 'menu' %}
       </button>
       {%- if request.page_type == 'index' -%}
-        <h1 class="visually-hidden">{{ shop.name | escape }}</h1>
+        <h1 class="visually-hidden">{{ settings.site_name | default: shop.name | escape }}</h1>
       {%- endif -%}
       <a href="{{ routes.root_url }}" class="mrail__logo site-header__logo">
         {%- if section.settings.logo -%}
@@ -49,7 +49,7 @@
               loading: 'eager'
           }}
         {%- else -%}
-          <span class="mrail__wordmark">{{ section.settings.wordmark | default: shop.name | escape }}</span>
+          <span class="mrail__wordmark">{{ section.settings.wordmark | default: settings.site_name | default: shop.name | escape }}</span>
         {%- endif -%}
       </a>
       {%- if section.settings.tagline != blank -%}
@@ -194,7 +194,7 @@
 <dialog id="{{ drawer_id }}" class="modal drawer drawer--start menu-drawer color-{{ section.settings.color_scheme }}" aria-label="{{ 'general.header.menu' | t }}">
   <div class="menu-drawer__inner">
     <div class="menu-drawer__header">
-      <span class="mrail__wordmark menu-drawer__brand">{{ section.settings.wordmark | default: shop.name | escape }}</span>
+      <span class="mrail__wordmark menu-drawer__brand">{{ section.settings.wordmark | default: settings.site_name | default: shop.name | escape }}</span>
       <button type="button" class="icon-button" data-modal-close aria-label="{{ 'general.accessibility.close' | t }}">
         {% render 'icon', icon: 'close' %}
       </button>

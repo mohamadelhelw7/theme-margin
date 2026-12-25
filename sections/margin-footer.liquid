@@ -8,7 +8,7 @@
   <div class="page-width">
     <div class="mfoot__top">
       <div class="mfoot__colophon">
-        <p class="mfoot__name">{{ section.settings.wordmark | default: shop.name | escape }}</p>
+        <p class="mfoot__name">{{ section.settings.wordmark | default: settings.site_name | default: shop.name | escape }}</p>
         {%- if section.settings.colophon != blank -%}
           <div class="mfoot__note caption">{{ section.settings.colophon }}</div>
         {%- endif -%}
@@ -21,7 +21,7 @@
     <div class="mfoot__bottom">
       <p class="mfoot__copyright">
         &copy; {{ 'now' | date: '%Y' }}
-        {{ shop.name | link_to: routes.root_url }}
+        {{ settings.site_name | default: shop.name | link_to: routes.root_url }}
         {%- if section.settings.show_powered_by %} · {{ powered_by_link }}{% endif -%}
       </p>
       {%- if section.settings.show_policies and shop.policies.size > 0 -%}
